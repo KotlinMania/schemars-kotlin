@@ -20,11 +20,11 @@ ran before opening this PR — is checked in at the repo root as
 - `.github/workflows/swift.yml` (new) — `workflow_call:` platform
   workflow that sets the full Xcode-style environment, runs
   `./gradlew embedSwiftExportForXcode`, then runs `swift test` from
-  `swift-test-harness/`. Uploads the static archive and `.swiftmodule`
+  `src/swift/swift-test-harness/`. Uploads the static archive and `.swiftmodule`
   bundles as artifacts on success-or-failure.
 - `.github/workflows/ci.yml` — adds the `swift:` job alongside
   `wasm:` and `js:`.
-- `swift-test-harness/` (new) — a Swift Package Manager package with
+- `src/swift/swift-test-harness/` (new) — a Swift Package Manager package with
   one smoke test that asserts the Swift module imports cleanly.
 - `.gitignore` — Swift/SPM workspace state section.
 
@@ -46,7 +46,7 @@ at once:
 1. **`Package.swift` doesn't reference its own static archive.** The
    Kotlin plugin emits Swift source files for the SPM package but
    does not declare `lib<Module>.a` as a binary target or expose its
-   link path. `swift-test-harness/Package.swift` compensates with
+   link path. `src/swift/swift-test-harness/Package.swift` compensates with
    `unsafeFlags(["-L", "../build/swift-test", "-l<Module>"])`.
 2. **`BuildSPMSwiftExportPackage` validates
    `deploymentTargetSettingName` as a non-optional input** but

@@ -19,6 +19,8 @@ either = "0.1.1"
 semver = "0.3.1"
 serdeJson = "0.1.1"
 
+androidxTestRunner = "1.7.0"
+
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
@@ -45,6 +47,8 @@ uuid-kotlin = { module = "io.github.kotlinmania:uuid-kotlin", version.ref = "uui
 either-kotlin = { module = "io.github.kotlinmania:either-kotlin", version.ref = "either" }
 semver-kotlin = { module = "io.github.kotlinmania:semver-kotlin", version.ref = "semver" }
 serde-json-kotlin = { module = "io.github.kotlinmania:serde-json-kotlin", version.ref = "serdeJson" }
+
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 [bundles]
 schemars-commonMain = [

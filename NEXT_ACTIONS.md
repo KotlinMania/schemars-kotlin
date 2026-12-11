@@ -5,12 +5,12 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 31/34 (91.2%)
-- **Function parity:** 177/209 matched (target 316) — 84.7%
-- **Class/type parity:** 24/33 matched (target 67) — 72.7%
-- **Combined symbol parity:** 201/242 matched (target 383) — 83.1%
+- **Function parity:** 173/209 matched (target 302) — 82.8%
+- **Class/type parity:** 24/33 matched (target 63) — 72.7%
+- **Combined symbol parity:** 197/242 matched (target 365) — 81.4%
 - **Average inline-code cosine:** 0.21 (function body across 31 matched files)
 - **Average documentation cosine:** 0.17 (doc text across 31 matched files)
-- **Cheat-zeroed Files:** 7
+- **Cheat-zeroed Files:** 8
 - **Critical Issues:** 28 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
 - **Excellent:** 3 files with >=0.85 function similarity
@@ -31,13 +31,13 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 1. schema
 
-- **Target:** `schemars.Schema [ZERO]`
+- **Target:** `Schema [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 2
 - **Priority Score:** 2104110.0
-- **Functions:** 29/38 matched (target 52)
+- **Functions:** 29/38 matched (target 42)
 - **Missing functions:** `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `try_from`, `try_from`, `from`
-- **Types:** 2/3 matched (target 9)
+- **Types:** 2/3 matched (target 8)
 - **Missing types:** `Error`
 
 ### 2. generate
@@ -53,7 +53,7 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 3. ser
 
-- **Target:** `schemars.Ser`
+- **Target:** `Ser`
 - **Similarity:** 0.11
 - **Dependents:** 0
 - **Priority Score:** 134108.9
@@ -65,14 +65,14 @@ Every matched file is listed below with function and type symbol parity.
 ### 4. transform
 
 - **Target:** `transform.Transform`
-- **Similarity:** 0.24
+- **Similarity:** 0.23
 - **Dependents:** 0
-- **Priority Score:** 23007.6
-- **Functions:** 16/18 matched (target 20)
-- **Missing functions:** `default`, `default`
-- **Types:** 12/12 matched (target 13)
+- **Priority Score:** 33007.7
+- **Functions:** 15/18 matched (target 19)
+- **Missing functions:** `default`, `default`, `restrict_formats`
+- **Types:** 12/12 matched
 - **Missing types:** _none_
-- **Tests:** 1/1 matched
+- **Tests:** 0/1 matched
 
 ### 5. _private.rustdoc
 
@@ -85,7 +85,31 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched
 - **Missing types:** _none_
 
-### 6. json_schema_impls.core
+### 6. encoding
+
+- **Target:** `Encoding`
+- **Similarity:** 0.07
+- **Dependents:** 0
+- **Priority Score:** 20509.3
+- **Functions:** 3/5 matched (target 4)
+- **Missing functions:** `test_encode_ref_name`, `test_percent_decode`
+- **Types:** 0/0 matched
+- **Missing types:** _none_
+- **Tests:** 0/2 matched
+
+### 7. json_schema_impls.atomic
+
+- **Target:** `jsonschemaimpls.Atomic [ZERO]`
+- **Similarity:** 0.00
+- **Dependents:** 0
+- **Priority Score:** 10110.0
+- **Functions:** 0/1 matched (target 0)
+- **Missing functions:** `schema_for_atomics`
+- **Types:** 0/0 matched
+- **Missing types:** _none_
+- **Tests:** 0/1 matched
+
+### 8. json_schema_impls.core
 
 - **Target:** `jsonschemaimpls.Core`
 - **Similarity:** 0.15
@@ -96,7 +120,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 5)
 - **Missing types:** _none_
 
-### 7. json_schema_impls.ffi
+### 9. json_schema_impls.ffi
 
 - **Target:** `jsonschemaimpls.Ffi`
 - **Similarity:** 0.15
@@ -107,7 +131,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 2)
 - **Missing types:** _none_
 
-### 8. json_schema_impls.chrono04
+### 10. json_schema_impls.chrono04
 
 - **Target:** `jsonschemaimpls.Chrono04`
 - **Similarity:** 0.18
@@ -118,7 +142,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 2)
 - **Missing types:** _none_
 
-### 9. json_schema_impls.std_time
+### 11. json_schema_impls.std_time
 
 - **Target:** `jsonschemaimpls.StdTime`
 - **Similarity:** 0.19
@@ -129,19 +153,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 2)
 - **Missing types:** _none_
 
-### 10. encoding
-
-- **Target:** `schemars.Encoding`
-- **Similarity:** 0.14
-- **Dependents:** 0
-- **Priority Score:** 508.6
-- **Functions:** 5/5 matched (target 6)
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-- **Tests:** 2/2 matched
-
-### 11. json_schema_impls.maps
+### 12. json_schema_impls.maps
 
 - **Target:** `jsonschemaimpls.Maps`
 - **Similarity:** 0.16
@@ -152,7 +164,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 1/1 matched (target 2)
 - **Missing types:** _none_
 
-### 12. json_schema_impls.serdejson
+### 13. json_schema_impls.serdejson
 
 - **Target:** `jsonschemaimpls.SerdeJson`
 - **Similarity:** 0.20
@@ -163,7 +175,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 2)
 - **Missing types:** _none_
 
-### 13. json_schema_impls.either1
+### 14. json_schema_impls.either1
 
 - **Target:** `jsonschemaimpls.Either1`
 - **Similarity:** 0.05
@@ -174,7 +186,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 14. json_schema_impls.bytes1
+### 15. json_schema_impls.bytes1
 
 - **Target:** `jsonschemaimpls.Bytes1`
 - **Similarity:** 0.13
@@ -185,7 +197,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 15. json_schema_impls.semver1
+### 16. json_schema_impls.semver1
 
 - **Target:** `jsonschemaimpls.Semver1`
 - **Similarity:** 0.14
@@ -196,7 +208,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 16. json_schema_impls.array
+### 17. json_schema_impls.array
 
 - **Target:** `jsonschemaimpls.Array`
 - **Similarity:** 0.20
@@ -207,7 +219,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 2)
 - **Missing types:** _none_
 
-### 17. json_schema_impls.uuid1
+### 18. json_schema_impls.uuid1
 
 - **Target:** `jsonschemaimpls.Uuid1`
 - **Similarity:** 0.20
@@ -218,7 +230,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 18. json_schema_impls.url2
+### 19. json_schema_impls.url2
 
 - **Target:** `jsonschemaimpls.Url2`
 - **Similarity:** 0.20
@@ -229,7 +241,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 19. json_schema_impls.primitives
+### 20. json_schema_impls.primitives
 
 - **Target:** `jsonschemaimpls.Primitives`
 - **Similarity:** 0.21
@@ -240,7 +252,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 20. _private.regex_syntax
+### 21. _private.regex_syntax
 
 - **Target:** `private.RegexSyntax`
 - **Similarity:** 0.43
@@ -251,7 +263,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched
 - **Missing types:** _none_
 
-### 21. json_schema_impls.arrayvec07
+### 22. json_schema_impls.arrayvec07
 
 - **Target:** `jsonschemaimpls.Arrayvec07`
 - **Similarity:** 0.18
@@ -261,18 +273,6 @@ Every matched file is listed below with function and type symbol parity.
 - **Missing functions:** _none_
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
-
-### 22. json_schema_impls.atomic
-
-- **Target:** `jsonschemaimpls.Atomic`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 110.0
-- **Functions:** 1/1 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-- **Tests:** 1/1 matched
 
 ### 23. json_schema_impls.jiff02
 
@@ -320,7 +320,7 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 27. macros
 
-- **Target:** `schemars.Macros [ZERO]`
+- **Target:** `Macros [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
 - **Priority Score:** 10.0
@@ -353,7 +353,7 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 30. consts
 
-- **Target:** `schemars.Consts`
+- **Target:** `Consts`
 - **Similarity:** 1.00
 - **Dependents:** 0
 - **Priority Score:** 0.0
